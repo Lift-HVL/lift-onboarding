@@ -1,0 +1,82 @@
+<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Årsfinale · LIFT Cup</title><link rel="stylesheet" href="style.css"><style>summary{cursor:pointer;color:#086d5c}details{padding:14px;background:#e6f3ed;border-radius:8px}article li{margin-bottom:.55em}pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}figure{margin:22px 0}figure img{width:100%;border-radius:10px}figcaption{font-size:15px;color:#36505a}</style></head>
+    <body><header><div><a href="index.html"><b>◢ LIFT</b> &nbsp; HVL</a><span>Autonomi &nbsp; / &nbsp; Introduksjonskurs</span><a href="help.html">Feilsøking ↗</a></div></header>
+    <main><aside><small>Kursinnhold</small><nav><a href="index.html" >Kursplan</a><a href="start.html" >Kom i gang</a><a href="architecture.html">Kodestruktur</a><a href="first-time.html">Første gang</a><a href="lab1.html" >01  Kontakt med dronen</a><a href="lab2.html" >02  Høyde og hastighet</a><a href="lab3.html" >03  Første flytur</a><a href="lab4.html" >04  Bevegelse i NED</a><a href="lab5.html" >05  Tilstandsmaskin</a><a href="lab6.html" >06  Firkant over rullebanen</a><a href="lab7.html">07  Free Play</a><a href="cup.html" aria-current="page">Årsfinale · LIFT Cup</a><a href="help.html" >Feilsøking</a></nav></aside><article>
+<small>Årsfinale · Individuell konkurranse</small>
+<h1>LIFT Cup</h1>
+<p class="lead">Én deltaker om gangen. Fly gjennom alle ni porter i rekkefølge og land på H-feltet. Korteste godkjente tid vinner.</p>
+
+<div class="result"><small>Oppgaven</small><p>Skriv et Python-program som flyr hele banen på egen hånd. Du kan øve med tastaturet, men fra du starter programmet i finalen til dronen står i ro på H, skal programmet gjøre hele jobben.</p><strong>Arbeidsfil</strong> <code>~/lift-cup-final/main.py</code></div>
+<p><a href="#kode">Åpne koden</a> · <a href="#test">Test med klokke</a> · <a href="#finale">Tellende forsøk</a></p>
+<figure><img src="cup-bane.png" width="1537" height="895" style="height:auto" alt="Dronen står foran grønn port 1. Til venstre ligger H-feltet og gul port 9."><figcaption>Start foran den grønne porten. Følg pilene gjennom portene og land på H etter den gule porten.</figcaption></figure><h2>1. Start banen i Ubuntu</h2>
+<p>Bruk LIFT-VM-en med finalepakken. Avslutt eventuelle gamle Gazebo- og SITL-prosesser. Åpne en terminal med <strong>Ctrl + Alt + T</strong>. Kjør én kommando per terminal og la dem stå åpne.</p>
+<p><strong>Terminal 1 · Gazebo</strong></p><pre>bash ~/lift-cup-final/cup.sh world</pre>
+<p>Vent til rullebanen vises. Sjekk at tiden går. Du skal se ni porter og en hvit H.</p>
+<p><strong>Terminal 2 · ArduPilot SITL</strong></p><pre>bash ~/lift-cup-final/cup.sh sitl</pre>
+<p>Vent til du ser «ArduPilot Ready» og «EKF3 IMU0 origin set» i terminal 2. Velg så øving eller programmering. Bruk bare ett styreprogram om gangen i VM-en.</p>
+<h2>2. Utforsk banen med WASD (valgfritt)</h2>
+<p>Åpne terminal 3 og kjør kommandoen under. Den åpner et lite styrevindu og en øvingsklokke. Disse tidene lagres ikke.</p>
+<pre>bash ~/lift-cup-final/cup.sh wasd</pre>
+<p>Plasser vinduene ved siden av Gazebo. Vent på «Klar for avgang» i klokka og «Klar – trykk T for avgang» i styrevinduet. Klikk i <strong>LIFT · WASD</strong> og se etter «Tastatur aktivt». Hold tastene inne for å bevege deg. Slipp dem for å bremse.</p>
+<ul><li><strong>T</strong> starter avgang til omtrent 3 m. Vent til vinduet viser «Flyr».</li>
+<li><strong>W / S</strong> flyr nord og sør. <strong>A / D</strong> flyr vest og øst.</li>
+<li><strong>R / F</strong> stiger og synker. Bruk <strong>L</strong> for å lande helt.</li>
+<li><strong>Venstre Shift</strong> sammen med en retning gir lavere fart. <strong>Mellomrom</strong> bremser.</li></ul>
+<div class="result"><small>Første passering</small><p>Den grønne porten ligger fem meter øst for start. Etter avgang holder du <strong>D</strong> inne til du er gjennom porten. Slipp tasten og se etter 1 / 9 på klokka. Retningene følger verdenen, uansett hvor kameraet peker.</p></div>
+<p>Klikker du i Gazebo, bremses bevegelsen. Klikk tilbake i styrevinduet og trykk retningstasten på nytt. Etter landing venter du på «Landet» og lukker styrevinduet. Stopp SITL og så Gazebo med Ctrl + C i hver terminal. Gjenta steg 1 før et nytt forsøk.</p>
+
+<h2 id="kode">3. Åpne startkoden</h2>
+<p>Bruk terminal 4. Finalen har sin egen mappe ved siden av <code>lift-workspace</code>.</p>
+<pre>cd ~/lift-cup-final
+code .</pre>
+<p>Punktumet åpner mappen i VS Code. Skriv løsningen i <strong>main.py</strong> og lagre med Ctrl + S. Prøv først eksempelet uendret med kommandoene i steg 4.</p>
+<pre>def step(sample: Sample):
+    # TODO: Bestem neste bevegelse ut fra sample.north, sample.east,
+    # sample.height og sample.seconds. Alle avstander er i meter fra start.
+    # Returner (nord, øst, opp) i m/s. None starter landing.
+    # Eksempel: Beveg deg to meter østover og land før første port.
+    if sample.east &lt; 2 and sample.seconds &lt; 15:
+        return (0, 0.8, 0)
+    return None</pre>
+<p><code>flight.py</code> tar seg av MAVLink, avgang til omtrent 3 m og landing. Etter oppstigning kalles <code>step</code> for hver nye posisjonsmåling. Returner ønsket hastighet i m/s som <code>(nord, øst, opp)</code>. <code>(0, 0, 0)</code> bremser. <code>None</code> avslutter flyturen med landing.</p>
+<ul><li><code>sample.north</code> og <code>sample.east</code> angir meter fra start. Sør og vest har negative verdier.</li><li><code>sample.height</code> er høyden over startpunktet i meter. Her betyr positiv verdi opp.</li><li><code>sample.seconds</code> er simuleringstid siden posisjonen ble registrert før avgang. Konkurranseklokka starter først når dronen løfter seg.</li></ul>
+<h2 id="test">4. Test koden med øvingsklokka</h2>
+<p>Start med en ny simulering fra steg 1. Hopp over WASD. La terminal 1 og 2 stå åpne.</p>
+<p><strong>Terminal 3 · Øvingsklokke</strong></p>
+<pre>cd ~/lift-cup-final
+flock -n -o ~/.local/share/lift-cup-final/session.lock /usr/bin/python3 timer.py --practice</pre>
+<p>Se etter «ØVING · TIDEN LAGRES IKKE». Vent til klokka viser «Klar for avgang».</p>
+<p><strong>Terminal 4 · Kjør Python-programmet</strong></p>
+<pre>bash ~/lift-cup-final/cup.sh code</pre>
+<div class="result"><small>Første test</small><p>Dronen tar av automatisk, flyr omtrent to meter østover og lander før første port. Du skal få «Landet før alle portene var passert». Det er forventet for startkoden.</p></div>
+<p><strong>Før hver nye tur</strong> venter du til motorene har stoppet. Lukk klokka, stopp SITL med Ctrl + C i terminal 2 og deretter Gazebo i terminal 1. Start steg 1 og 4 på nytt. «Nullstill» i klokka flytter ikke dronen tilbake.</p>
+<h2>5. Bygg løsningen etappevis</h2>
+<p>I oppgave 4 og 6 valgte du punkter dronen skulle fly til. Her velger du hvor fort og i hvilken retning den skal fly akkurat nå. Bruk det du lærte i oppgave 5 til å huske hvilken port du er på.</p>
+<details><summary><strong>Valgfri prøvetur før første port</strong></summary>
+<p>Prøv å endre høyden før du flyr videre. Legg disse linjene først i <code>step</code>, over den eksisterende <code>if</code>-setningen.</p>
+<pre>    if sample.height &lt; 4 and sample.seconds &lt; 10:
+        return (0, 0, 0.5)</pre>
+<p>Kjør med øvingsklokka som i steg 4. Etter den automatiske avgangen skal dronen stige mot fire meter før den flyr østover. Se på høyden i terminal 4. Tidsgrensen regnes fra før avgang, så hvis det allerede har gått ti sekunder, hopper programmet over stigningen.</p>
+<p>Fjern prøvelinjene etter testen. Når du bygger ruten, må du også tilpasse tidsgrensen på 15 sekunder i startkoden. Ellers lander dronen når tiden er ute.</p></details>
+
+<ol><li><strong>Passer port 1.</strong> Endre stoppbetingelsen i eksempelet slik at dronen kommer helt gjennom den grønne porten. Kontroller at klokka viser 1 / 9 før landing.</li>
+<li><strong>Fly gjennom port 2 og 3.</strong> Lagre hvilken etappe du er på mellom kallene til <code>step</code>. Bruk posisjonen til å avgjøre når du skal bytte etappe, slik du gjorde med tilstandene i oppgave 5. Unngå venteløkker inne i <code>step</code>.</li>
+<li><strong>Fullfør banen.</strong> Tilpass høyde og retning for resten av portene. Ta hensyn til hindrene mellom dem. Test med øvingsklokka og sjekk at hver passering telles.</li>
+<li><strong>Land på H.</strong> Brems over midten av feltet før du returnerer <code>None</code>. Få en godkjent øvingsrunde før du prøver å redusere tiden.</li></ol>
+<figure><video controls playsinline muted preload="metadata" aria-label="Innflyging mot port 2 i Gazebo" style="width:100%;display:block;border-radius:10px;background:#102f3a;aspect-ratio:1436/866" src="lift-konk.mp4"></video><figcaption><strong>Port 2 · 34 sekunder uten lyd</strong><br>Se hvor nær den mørkeblå veggen står bak åpningen. Planlegg svingen mot port 3 før dronen passerer port 2.</figcaption></figure><details><summary><strong>Referanse for portene og H-feltet</strong></summary>
+<p>I <code>course.py</code> finner du <code>gates</code> og <code>PAD</code>. Portens sentrum er gitt som <code>x</code> øst, <code>y</code> nord og <code>z</code> høyde. <code>dx</code> og <code>dy</code> angir passasjeretningen. Husk at <code>step</code> returnerer nord før øst. Sikt gjennom åpningen slik at du krysser portplanet.</p>
+<p>Du kan lese disse verdiene i koden. La bane, tidtaker og <code>flight.py</code> være uendret. Hjelpekoden begrenser vannrett fart til 3 m/s og vertikal fart til 1,5 m/s.</p></details>
+<figure><img loading="lazy" src="cup-landing.png" width="1404" height="919" style="height:auto" alt="Dronen ved den øvre kanten av det blå landingsfeltet med hvit H."><figcaption>Her er dronen ved kanten av feltet. Sikt mot midten av H-en. Dronens senter må være innenfor 1,5 meter fra midten og dronen må stå i ro i ett sekund.</figcaption></figure><h2 id="finale">6. Tellende forsøk</h2>
+<p>Arrangøren starter en ny simulering med steg 1. Bruk den offisielle klokka i stedet for øvingsklokka. Lukk WASD før forsøket.</p>
+<p><strong>Terminal 3 · Offisiell tidtaker</strong></p>
+<pre>bash ~/lift-cup-final/cup.sh timer</pre>
+<p>Skriv inn kallenavn, trykk <strong>Klargjør</strong> og vent på «Klar for avgang».</p>
+<p><strong>Terminal 4 · Start løsningen</strong></p>
+<pre>bash ~/lift-cup-final/cup.sh code</pre>
+<p>La programmet kjøre uten manuell styring. Vent på «Godkjent landing» og kontroller tiden før du lukker klokka.</p>
+<h2>Regler for årsfinalen</h2>
+<ol><li>Start med dronen i ro på startplassen. Skriv inn kallenavn i tidtakeren og trykk <strong>Klargjør</strong>. Vent på «Klar for avgang».</li>
+<li>Klokka starter ved avgang. Fly gjennom grønn port 1, blå porter 2–8 og gul port 9. Pilene på bakken viser retningen. Bommer du, må du tilbake og passere samme port riktig. Klokka fortsetter.</li>
+<li>Etter port 9 flyr du videre til den hvite H-en. Land midt på feltet og la dronen stå i ro. Klokka viser tiden fra avgang til starten av den godkjente landingen.</li></ol>
+<div class="result"><small>Gyldig forsøk</small><p>Tidtakeren må vise 9 av 9 passeringer før landing. En stabil landing utenfor feltet eller før alle portene er passert gir ugyldig forsøk. Bare godkjente tider lagres.</p></div>
+<h2>Tidtaking</h2><p>Klokka bruker simuleringstid. Avgang registreres fem centimeter over kalibrert bakkehøyde. Dronens senter må passere innenfor hver åpning med minst 35 cm margin. Ved landing må senteret være innenfor 1,5 m fra midten av H-en. Klokka bekrefter at dronen er i ro i ett sekund. Dette sekundet legges ikke til tiden.</p>
+<h2>Hvis det stopper</h2><ul><li><strong>«Fant ikke lokal ArduCopter SITL»</strong> Lukk WASD, la Gazebo og SITL stå åpne og vent på posisjonsmeldingen i terminal 2. Start WASD på nytt.</li><li><strong>Klokka åpnes ikke?</strong> Lukk gamle tidtaker- og WASD-vinduer. Start deretter bare én klokke.</li><li>Ingen respons på WASD? Klikk i styrevinduet. Vent på «Flyr» og sjekk at Gazebo går.</li><li>Ingen kontakt? Stopp andre oppgaveprogrammer på port 14552. Start world og sitl i rekkefølge. Vent på posisjonsdata før du åpner styrevinduet.</li><li>Hvis flykontrolleren avviser avgang, les terminal 2. Vent på at simuleringen er klar. Start en ny økt ved behov.</li><li>Etter et krasj eller avbrudd lukker du styringen og starter både SITL og Gazebo på nytt.</li></ul><a class="cta" href="index.html">Til kursplanen →</a><footer>LIFT HVL · Årsfinale</footer></article></main></body></html>
