@@ -1,6 +1,6 @@
 # LIFT HVL – Autonomy Onboarding
 
-Velkommen til autonomigruppen i LIFT HVL!
+Velkommen til Software i LIFT HVL!
 
 Dette prosjektet gir en introduksjon til teknologiene, verktøyene
 og programmeringsprinsippene vi benytter i autonomigruppen.
