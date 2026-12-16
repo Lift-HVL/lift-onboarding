@@ -14,6 +14,8 @@ og utvikler autonom funksjonalitet.
 All nødvendig programvare og alle oppgavene ligger ferdig
 installert i den virtuelle Ubuntu-maskinen.
 
+Maskinen kan lastes ned herfra: https://drive.google.com/file/d/1Iw98SziNYwCpPWKpxjZFkAX0Z9ZFkmWN/view?usp=sharing 
+
 På nettsiden finner du installasjonsveiledning, dokumentasjon,
 teori og oppgavebeskrivelser.
 
