@@ -1,0 +1,16 @@
+<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Første flytur · LIFT HVL</title><link rel="stylesheet" href="style.css"></head>
+    <body><header><div><a href="index.html"><b>◢ LIFT</b> &nbsp; HVL</a><span>Autonomi &nbsp; / &nbsp; Introduksjonskurs</span><a href="help.html">Feilsøking ↗</a></div></header>
+    <main><aside><small>Kursinnhold</small><nav><a href="index.html" >Kursplan</a><a href="start.html" >Kom i gang</a><a href="architecture.html">Kodestruktur</a><a href="lab1.html" >01  Kontakt med dronen</a><a href="lab2.html" >02  Høyde og hastighet</a><a href="lab3.html" aria-current="page">03  Første flytur</a><a href="lab4.html" >04  Bevegelse i NED</a><a href="lab5.html" >05  Tilstandsmaskin</a><a href="lab6.html" >06  Firkant over rullebanen</a><a href="lab7.html" >07  Free Play</a><a href="help.html" >Feilsøking</a></nav></aside><article><small>Oppgave 03 &nbsp; / &nbsp; ArduCopter &nbsp; · &nbsp; 25 min</small><h1>Første flytur</h1><p class="lead">Bruk telemetrien fra oppgave 2 til å styre varigheten av den første flyturen.</p><code>assignments/assignment_03/main.py</code><h2>Bakgrunn</h2><p>Fullfør <a href="lab2.html">oppgave 2</a> først. Klassen Flight husker siste måling og når ventingen startet. Simulatoren kaller step én gang per posisjonsmelding. Den ber om fem meters høyde og lander når du returnerer LAND.</p><h2>Fremgangsmåte</h2><ol><li>Kall <code>update(self.vehicle, msg)</code>. Les høyden og tiden fra self.vehicle.</li><li>Under 4,5 m setter du self.since til None og returnerer "CLIMB".</li><li>Fra og med 4,5 m lagrer du tiden i self.since hvis den er None. Returner "HOLD" frem til det har gått 10 sekunder. Returner så "LAND".</li></ol>
+<section class="editor"><h2>Her skriver du koden</h2><p>Erstatt raise i step. Bruk tiden fra meldingen. Løkken må kunne behandle neste måling med én gang.</p><figure><figcaption><strong>assignments/assignment_03/main.py</strong><span>Linje 11–21</span></figcaption><pre><code>class Flight:
+    def __init__(self):
+        self.vehicle = VehicleState()
+        self.since = None
+
+    def step(self, msg):
+<span class="todo">        # TODO 1: Oppdater self.vehicle med update fra oppgave 2.</span>
+<span class="todo">        # TODO 2: Under 4,5 m, nullstill self.since og returner &quot;CLIMB&quot;.</span>
+<span class="todo">        # TODO 3: Lagre første tidspunkt over grensen. Vent 10 s i &quot;HOLD&quot;.</span>
+<span class="todo">        # TODO 4: Returner &quot;LAND&quot; når ventetiden er over.</span>
+        raise NotImplementedError(&quot;Fullfør Flight.step&quot;)</code></pre></figure></section>
+<details><summary>Hint</summary>Beregn ventetid som forskjellen mellom self.vehicle.time_s og self.since. Ikke sett starttiden på nytt for hver måling.</details><h2>Kjøring · Gazebo</h2><p>Bruk <a href="start.html">oppstartsguiden</a> hvis simulatoren ikke kjører.</p><pre>cd ~/lift-workspace/assignments/assignment_03
+python main.py</pre><div class="result"><small>Forventet resultat</small><p>Dronen stiger, venter omtrent ti sekunder ved fem meter og lander. Vent til motorene er av.</p></div><a class="cta" href="lab4.html">Bevegelse i NED →</a><footer>LIFT HVL &nbsp; / &nbsp; Iris · Gazebo Harmonic · ArduCopter SITL</footer></article></main></body></html>

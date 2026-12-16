@@ -1,0 +1,19 @@
+<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tilstandsmaskin · LIFT HVL</title><link rel="stylesheet" href="style.css"></head>
+    <body><header><div><a href="index.html"><b>◢ LIFT</b> &nbsp; HVL</a><span>Autonomi &nbsp; / &nbsp; Introduksjonskurs</span><a href="help.html">Feilsøking ↗</a></div></header>
+    <main><aside><small>Kursinnhold</small><nav><a href="index.html" >Kursplan</a><a href="start.html" >Kom i gang</a><a href="architecture.html">Kodestruktur</a><a href="lab1.html" >01  Kontakt med dronen</a><a href="lab2.html" >02  Høyde og hastighet</a><a href="lab3.html" >03  Første flytur</a><a href="lab4.html" >04  Bevegelse i NED</a><a href="lab5.html" aria-current="page">05  Tilstandsmaskin</a><a href="lab6.html" >06  Firkant over rullebanen</a><a href="lab7.html" >07  Free Play</a><a href="help.html" >Feilsøking</a></nav></aside><article><small>Oppgave 05 &nbsp; / &nbsp; FSM &nbsp; · &nbsp; 35 min</small><h1>Tilstandsmaskin</h1><p class="lead">Skill mellom hendelsen du observerer og tilstanden kontrolleren husker.</p><code>assignments/assignment_05/main.py</code><h2>Bakgrunn</h2><p>En Enum gir navn til et avgrenset sett verdier. Åpne <code>support/fsm/states.py og support/fsm/event.py</code> for å se State og Event. Kontrolleren skal kunne testes uten en MAVLink-forbindelse.</p><h2>Fremgangsmåte</h2><ol><li>I generate_event skal høyde under 4,5 m alltid gi Event.BELOW. Ellers gir minst ti sekunder Event.TIME_UP. Alle andre målinger gir Event.REACHED.</li><li>I handle skal Event.REACHED gi State.HOLD. Event.BELOW gir State.CLIMB. Event.TIME_UP i HOLD gir State.DONE. I CLIMB beholdes tilstanden ved TIME_UP.</li><li>Når self.state er State.DONE, beholdes den uansett hendelse. Returner self.state. Kjør test.py og prøv så i Gazebo.</li></ol>
+<section class="editor"><h2>Her skriver du koden</h2><p>Erstatt begge raise-linjene. Bruk Enum-verdiene i funksjonene. Koden nederst i filen oversetter DONE til landing.</p><figure><figcaption><strong>assignments/assignment_05/main.py</strong><span>Linje 10–22</span></figcaption><pre><code>def generate_event(height, elapsed):
+<span class="todo">    # TODO: Velg Event.BELOW, Event.REACHED eller Event.TIME_UP.</span>
+    raise NotImplementedError(&quot;Fullfør generate_event&quot;)
+
+
+class FSM:
+    def __init__(self):
+        self.state = State.CLIMB
+
+    def handle(self, event):
+<span class="todo">        # TODO: Oppdater self.state fra hendelsen. DONE er endelig.</span>
+        raise NotImplementedError(&quot;Fullfør FSM.handle&quot;)
+        return self.state</code></pre></figure></section>
+<details><summary>Hint</summary>Sjekk om kontrolleren allerede er ferdig før du gjør andre endringer.</details><h2>Kjøring · Test + Gazebo</h2><p>Bruk <a href="start.html">oppstartsguiden</a> hvis simulatoren ikke kjører.</p><pre>cd ~/lift-workspace/assignments/assignment_05
+python test.py
+python main.py</pre><div class="result"><small>Forventet resultat</small><p>Testen bekrefter sju overganger. I Gazebo flyr dronen som i oppgave 3.</p></div><a class="cta" href="lab6.html">Firkant over rullebanen →</a><footer>LIFT HVL &nbsp; / &nbsp; Iris · Gazebo Harmonic · ArduCopter SITL</footer></article></main></body></html>

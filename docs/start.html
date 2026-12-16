@@ -1,0 +1,53 @@
+<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kom i gang · LIFT HVL</title><link rel="stylesheet" href="style.css"></head>
+    <body><header><div><a href="index.html"><b>◢ LIFT</b> &nbsp; HVL</a><span>Autonomi &nbsp; / &nbsp; Introduksjonskurs</span><a href="help.html">Feilsøking ↗</a></div></header>
+    <main><aside><small>Kursinnhold</small><nav><a href="index.html" >Kursplan</a><a href="start.html" aria-current="page">Kom i gang</a><a href="architecture.html">Kodestruktur</a><a href="lab1.html" >01  Kontakt med dronen</a><a href="lab2.html" >02  Høyde og hastighet</a><a href="lab3.html" >03  Første flytur</a><a href="lab4.html" >04  Bevegelse i NED</a><a href="lab5.html" >05  Tilstandsmaskin</a><a href="lab6.html" >06  Firkant over rullebanen</a><a href="lab7.html" >07  Free Play</a><a href="help.html" >Feilsøking</a></nav></aside><article><small>Windows · VMware Workstation Pro</small>
+<h1>Kom i gang</h1>
+<p class="lead">Du får en ferdig Ubuntu-maskin fra LIFT med Gazebo, ArduPilot, Python, VS Code og alle oppgavene. Første gang skal du pakke den ut og åpne den i VMware.</p>
+<p><a href="#vm">Første gangs oppsett</a> &nbsp;·&nbsp; <a href="#start">Start simulatoren</a> &nbsp;·&nbsp; <a href="#kode">Skriv og kjør kode</a></p>
+<h2 id="vm">1. Installer VMware i Windows</h2>
+<p>Har du allerede VMware Workstation Pro, kan du gå til steg 2. Veiledningen gjelder Windows på en PC med Intel- eller AMD-prosessor.</p>
+<ol><li>Åpne <a href="https://knowledge.broadcom.com/external/article/368667/download-and-license-vmware-desktop-hyper.html">Broadcoms nedlastingsguide for VMware</a>. Følg lenken til VMware Workstation Pro. Logg inn eller opprett en Broadcom-konto hvis portalen ber om det.</li>
+<li>Velg versjonen for Windows og last ned installasjonsfilen med filtypen <code>.exe</code>.</li>
+<li>Åpne filen fra Nedlastinger. Les lisensvilkårene, velg de vanlige installasjonsvalgene og trykk <strong>Install</strong>.</li>
+<li>Velg <strong>Finish</strong>. Start PC-en på nytt hvis du blir bedt om det. Åpne VMware Workstation Pro fra Start-menyen.</li></ol>
+<h2>2. Last ned og pakk ut LIFT-maskinen</h2>
+<ol><li>Last ned ZIP-filen fra lenken du har fått av LIFT. Ubuntu er allerede installert i denne kopien, så du trenger ingen ISO-fil.</li>
+<li>Sjekk at du har ledig plass til både ZIP-filen og den utpakkede mappen. Høyreklikk på ZIP-filen i Filutforsker og velg <strong>Pakk ut alle</strong>.</li>
+<li>Velg en fast mappe på den lokale disken, for eksempel <code>C:\VMs\LIFT</code>. Trykk <strong>Pakk ut</strong> og vent til kopieringen er ferdig.</li>
+<li>Åpne mappen. Finn filen som slutter på <code>.vmx</code>. I Windows 11 kan du vise filendelsene under <strong>Vis → Vis → Filtyper</strong>. Behold alle filene i mappen samlet. Filene med endelsen <code>.vmdk</code> inneholder den virtuelle disken.</li></ol>
+<h2>3. Åpne den ferdige maskinen</h2>
+<ol><li>I VMware velger du <strong>File → Open</strong> eller trykker <strong>Ctrl + O</strong>. Finn den utpakkede mappen og åpne <code>.vmx</code>-filen.</li>
+<li>Velg LIFT-maskinen i venstremenyen. Under <strong>Edit virtual machine settings → Display</strong> sjekker du at <strong>Accelerate 3D graphics</strong> er valgt. Behold de øvrige innstillingene fra LIFT.</li>
+<li>Velg <strong>Power on this virtual machine</strong>. Hvis VMware spør om du har flyttet eller kopiert maskinen, velger du <strong>I copied it</strong>.</li>
+<li>Vent til Ubuntu-skrivebordet vises. Hvis innloggingsskjermen vises, bruker du opplysningene fra LIFT. Klikk i Ubuntu-vinduet for å bruke tastaturet der. Trykk <strong>Ctrl + Alt</strong> for å frigjøre mus og tastatur til Windows.</li></ol>
+<div class="result"><small>Neste gang</small><p>Åpne samme maskin fra listen i VMware og velg <strong>Power on</strong>. Arbeidet ditt ligger i denne kopien. Hvis du pakker ut ZIP-filen på nytt, får du en ny kopi uten endringene dine.</p></div>
+<h2 id="start">4. Start Gazebo i terminal 1</h2>
+<p>Resten gjør du inne i Ubuntu. Trykk <strong>Ctrl + Alt + T</strong> for å åpne en terminal. Lim inn med <strong>Ctrl + Shift + V</strong> og trykk Enter.</p>
+<pre>bash ~/lift-workspace/start.sh world</pre>
+<p>Vent til du ser Iris-dronen på rullebanen. Hvis tiden står stille, trykker du på avspillingsknappen i Gazebo. La terminalen stå åpen.</p>
+<h2>5. Start ArduPilot i terminal 2</h2>
+<p>Åpne en ny terminal med <strong>Ctrl + Alt + T</strong> og kjør kommandoen under.</p>
+<pre>bash ~/lift-workspace/start.sh sitl</pre>
+<p>ArduPilot SITL kjører flykontrolleren i Ubuntu. MAVProxy sender målinger til Python på lokal UDP-port 14552. Vent til du ser <code>Detected vehicle 1:1</code> eller en tilsvarende melding om kontakt. La begge terminalene stå åpne.</p>
+<h2 id="kode">6. Åpne VS Code fra terminal 3</h2>
+<p>Åpne en tredje terminal i Ubuntu. Skriv én linje om gangen og trykk Enter etter hver linje.</p>
+<pre>source ~/lift-workspace/.venv/bin/activate
+cd ~/lift-workspace
+code .</pre>
+<ul><li><code>source</code> aktiverer Python-miljøet som inneholder bibliotekene til kurset.</li>
+<li><code>cd</code> flytter deg til arbeidsmappen <code>lift-workspace</code>.</li>
+<li><code>code .</code> åpner denne mappen i VS Code. Skriv ordet <strong>code</strong>, et mellomrom og et punktum. Punktumet betyr «mappen jeg står i».</li></ul>
+<h2>7. Skriv Python-koden i main.py</h2>
+<ol><li>Finn filoversikten til venstre i VS Code. Trykk <strong>Ctrl + Shift + E</strong> hvis den er skjult.</li>
+<li>Åpne <strong>assignments → assignment_01 → main.py</strong>. Hver oppgave har sin egen fil med dette navnet.</li>
+<li>Les <a href="lab1.html">oppgave 1</a>. Finn kommentaren <code># TODO 1</code>. Bytt ut <code>msg = None</code> med et kall til <code>client.connection.recv_match(blocking=False)</code>. Metoden leser én melding fra pymavlink. Fortsett med de neste TODO-ene.</li>
+<li>Lagre filen med <strong>Ctrl + S</strong>.</li></ol>
+<div class="result"><small>Hvor skriver jeg hva?</small><p>Python-koden skriver du i <strong>main.py</strong> i VS Code. Kommandoer som <code>code .</code> og <code>python main.py</code> skriver du i <strong>terminal 3</strong>.</p></div>
+<h2>8. Kjør oppgave 1</h2>
+<p>Gå tilbake til terminal 3 og kjør disse to linjene.</p>
+<pre>cd ~/lift-workspace/assignments/assignment_01
+python main.py</pre>
+<p>Når oppgaven er løst, skal du se HEARTBEAT fra system 1 og komponent 1. For å prøve igjen lagrer du endringene i VS Code og kjører <code>python main.py</code> på nytt. Se <a href="help.html">feilsøking</a> hvis du ikke får kontakt.</p>
+<h2>9. Avslutt og bevar arbeidet</h2>
+<p>Lagre med Ctrl + S. Vent til den simulerte dronen har landet og motorene er av. Stopp eventuelle kjørende programmer med Ctrl + C i terminal 3, deretter terminal 2 og til slutt terminal 1. Slå av Ubuntu via strømmenyen øverst til høyre. Vent til VMware viser at maskinen er slått av.</p>
+<a class="cta" href="lab1.html">01 · Kontakt med dronen →</a><footer>LIFT HVL &nbsp; / &nbsp; Iris · Gazebo Harmonic · ArduCopter SITL</footer></article></main></body></html>
