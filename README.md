@@ -17,7 +17,8 @@ installert i den virtuelle Ubuntu-maskinen.
 Maskinen kan lastes ned herfra: https://drive.google.com/file/d/1Iw98SziNYwCpPWKpxjZFkAX0Z9ZFkmWN/view?usp=sharing 
 
 På nettsiden finner du installasjonsveiledning, dokumentasjon,
-teori og oppgavebeskrivelser.
+teori og oppgavebeskrivelser. Ta kontakt med leder eller andre i software 
+hvis du har spørsmål om installasjon eller utførelse. 
 
 [Kom i gang med onboarding](https://lift-hvl.github.io/lift-onboarding/)
 
@@ -48,5 +49,5 @@ teori og oppgavebeskrivelser.
 ## Formål
 
 Målet med onboardingen er å gjøre nye medlemmer kjent med
-hvordan vi jobber i autonomigruppen, slik at det blir enklere
+hvordan vi i software jobber, slik at det blir enklere
 å bidra til videre utvikling av dronens programvare.
